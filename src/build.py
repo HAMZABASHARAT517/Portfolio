@@ -4,6 +4,7 @@ Each file in src/pages starts with a few "key: value" lines, then its content.
 This script wraps the content in the shared header and footer and writes the
 finished page to the top folder. Needs: pip install markdown
 """
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -45,6 +46,12 @@ PERSON = """<script type="application/ld+json">{"@context":"https://schema.org",
 """
 
 
+def stamp(match):
+    """Add a short hash to css and js links, so browsers load a changed file at once."""
+    path = match.group(1)
+    return f'"{path}?v={hashlib.sha1((OUT / path).read_bytes()).hexdigest()[:8]}"'
+
+
 def split(text):
     """Return the settings at the top of a page file, and the rest of it."""
     if text.startswith("<!--"):
@@ -73,6 +80,7 @@ def build(path):
                        url=URL, file=file, nav=nav, body=body, scripts=scripts, extra=extra)
     if file == "404.html":
         page = page.replace(extra, "", 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + extra.strip(), 1)
+    page = re.sub(r'"((?:css|js)/[\w.]+)"', stamp, page)
     (OUT / file).write_text(page, encoding="utf-8")
     print("wrote", file)
 
