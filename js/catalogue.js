@@ -63,8 +63,8 @@ function draw() {
     return tr;
   }));
   $("#count").textContent = ready < slugs.length ? "Loading the list" : hits.length
-    ? searching ? `${hits.length.toLocaleString("en-US")} ${hits.length === 1 ? "item" : "items"} found${hits.length > shown ? `, showing the first ${shown}` : ""}`
-      : `Showing ${Math.min(shown, hits.length)} of ${hits.length.toLocaleString("en-US")} items. Search to find any of the others.`
+    ? searching ? hits.length > shown ? `Showing the first ${shown} matches` : "Showing every match"
+      : hits.length > shown ? "Showing a few items. Search to find any of the others." : "Showing every item"
     : "Nothing matches. Try fewer words, or the item number on the old part.";
   $("#more").hidden = !searching || hits.length <= shown;
 }

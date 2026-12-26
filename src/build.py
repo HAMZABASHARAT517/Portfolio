@@ -65,7 +65,6 @@ def split(text):
 
 
 DATA = OUT / "data" / "catalogue"
-COUNT = {p["slug"]: len(json.loads((DATA / f'{p["slug"]}.json').read_text(encoding="utf-8"))) for p in PRODUCTS}
 VERSION = hashlib.sha1(b"".join(f.read_bytes() for f in sorted(DATA.iterdir()))).hexdigest()[:8]
 NAMES = html.escape(json.dumps({p["slug"]: p["name"] for p in PRODUCTS}))
 
@@ -77,7 +76,7 @@ def art(slug, labels=False):
 
 def types():
     return '<div class="types">' + "".join(
-        f'<a href="{p["slug"]}.html">{art(p["slug"])}<h3>{p["name"]}</h3><p>{p["short"]}<br><small>{COUNT[p["slug"]]:,} items</small></p></a>'
+        f'<a href="{p["slug"]}.html">{art(p["slug"])}<h3>{p["name"]}</h3><p>{p["short"]}</p></a>'
         for p in PRODUCTS) + "</div>"
 
 
@@ -93,16 +92,15 @@ def product_page(p):
         parts = words.split()
         if words.endswith(" "):
             parts[-1] += " "
-        n = sum(all(w in t for w in parts) for t in text)
-        if not n:
+        if not any(all(w in t for w in parts) for t in text):
             raise SystemExit(f'{p["slug"]}: nothing in the list matches {words}')
-        ranges += f'<li><button type="button" data-find="{html.escape(words)}"><b>{name}</b>{what}<br><small>{n:,} {"item" if n == 1 else "items"}</small></button></li>'
+        ranges += f'<li><button type="button" data-find="{html.escape(words)}"><b>{name}</b>{what}</button></li>'
     choose = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["choose"])
     order = "".join(f"<li>{x}</li>" for x in p["order"])
     href, label = p["link"]
     body = f'''<section class="band blue"><div class="wrap"><p class="crumb"><a href="products.html">All products</a></p>
 <div class="typehead"><div><h1>{p["title"]}</h1><p class="lead">{p["intro"]}</p>
-<div class="actions"><a class="button" href="#items">Search {COUNT[p["slug"]]:,} items</a><a href="{href}">{label}</a></div></div>{art(p["slug"], True)}</div></div></section>
+<div class="actions"><a class="button" href="#items">Search the item list</a><a href="{href}">{label}</a></div></div>{art(p["slug"], True)}</div></div></section>
 <section class="band wrap"><h2>How to choose</h2><dl class="skills choose">{choose}</dl></section>
 <section class="band wrap" style="padding-top:0"><h2>Main ranges</h2><p>Pick one to see its items.</p><ul class="ranges">{ranges}</ul></section>
 <section class="band straw"><div class="wrap"><h2>Tell me this when you order</h2><ul class="checks">{order}</ul></div></section>
@@ -113,7 +111,7 @@ def product_page(p):
 
 def build(path):
     meta, body = split(path.read_text(encoding="utf-8"))
-    for key, value in {"TOTAL": f"{sum(COUNT.values()):,}", "TYPES": types(), "LIST": item_list()}.items():
+    for key, value in {"TYPES": types(), "LIST": item_list()}.items():
         body = body.replace("{{" + key + "}}", value)
     if path.suffix == ".md":
         import markdown
@@ -123,7 +121,7 @@ def build(path):
 
 def write(file, meta, body):
     nav = "".join(
-        f'<a href="{href}"{" aria-current=page" if href == file or (href == "products.html" and file.removesuffix(".html") in {*COUNT, "catalogue"}) else ""}>{name}</a>' for href, name in NAV)
+        f'<a href="{href}"{" aria-current=page" if href == file or (href == "products.html" and file.removesuffix(".html") in {*(p["slug"] for p in PRODUCTS), "catalogue"}) else ""}>{name}</a>' for href, name in NAV)
     # A name ending in ! is a classic script, the others are modules.
     scripts = "".join(
         f'<script src="js/{s.rstrip("!")}.js" {"defer" if s.endswith("!") else "type=module"}></script>\n'
