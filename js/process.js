@@ -34,7 +34,7 @@ const PROCESSES = [
     art: `<path d="M20 300H250V372H20Z" fill="#8d95b8" ${S}/><path d="M274 300H640V372H274Z" fill="#7c84aa" ${S}/><path d="M${c - 38} 30H${c + 38}V160L${c + 13} 226H${c - 13}L${c - 38} 160Z" fill="#d6d9dc" ${S}/><path d="M${c - 22} 30H${c + 22}V150L${c + 5} 214H${c - 5}L${c - 22} 150Z" fill="#a9c8e4"/><path d="M${c - 11} 20H${c + 11}V172H${c - 11}Z" fill="#b9793f" ${S}/><path d="M${c - 6} 214H${c + 6}L${c + 10} 404H${c - 10}Z" fill="#fff"/><path d="M${c - 8} 384L${c - 30} 420M${c} 392V426M${c + 8} 384L${c + 30} 420" stroke="#edbf5d" stroke-width="4" stroke-linecap="round"/>` +
       label(60, "Electrode", c + 6, 60) + label(120, "Compressed gas", c + 17, 130) + label(190, "Nozzle", c + 26, 188) + label(250, "Plasma jet", c + 3, 262) + label(408, "Molten metal", c + 24, 410) },
 ];
-const tabs = document.getElementById("tabs"), panel = document.getElementById("process");
+const tabs = document.getElementById("tabs"), panel = document.getElementById("view");
 function show(i, focus) {
   const p = PROCESSES[i];
   [...tabs.children].forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
