@@ -102,7 +102,7 @@ def product_page(p):
     href, label = p["link"]
     body = f'''<section class="band blue"><div class="wrap"><p class="crumb"><a href="products.html">All products</a></p>
 <div class="typehead"><div><h1>{p["title"]}</h1><p class="lead">{p["intro"]}</p>
-<div class="actions"><a class="button" href="#items">See {COUNT[p["slug"]]:,} items</a><a href="{href}">{label}</a></div></div>{art(p["slug"], True)}</div></div></section>
+<div class="actions"><a class="button" href="#items">Search {COUNT[p["slug"]]:,} items</a><a href="{href}">{label}</a></div></div>{art(p["slug"], True)}</div></div></section>
 <section class="band wrap"><h2>How to choose</h2><dl class="skills choose">{choose}</dl></section>
 <section class="band wrap" style="padding-top:0"><h2>Main ranges</h2><p>Pick one to see its items.</p><ul class="ranges">{ranges}</ul></section>
 <section class="band straw"><div class="wrap"><h2>Tell me this when you order</h2><ul class="checks">{order}</ul></div></section>
@@ -135,7 +135,7 @@ def write(file, meta, body):
                        url=URL, file=file, nav=nav, body=body, scripts=scripts, extra=extra)
     if file == "404.html":
         page = page.replace(extra, "", 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + extra.strip(), 1)
-    page = re.sub(r'"((?:css|js)/[\w.]+)"', stamp, page)
+    page = re.sub(r'"((?:css|js|images)/[\w.]+)"', stamp, page)
     (OUT / file).write_text(page, encoding="utf-8")
     print("wrote", file)
 

@@ -1632,3 +1632,8 @@ html { font-size: clamp(16px, 8.6px + 0.542vw, 24px); }
   .job { grid-template-columns: 17rem minmax(0, 1fr); }
 }
 @media (min-width: 1700px) { .types { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Portrait: the whole square photo, never cropped */
+.hero, .intro { grid-template-columns: minmax(0, 1fr) clamp(300px, 34vw, 760px); }
+.hero img, .intro img { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 1; align-self: end; object-position: center; }
+@media (max-width: 600px) { .hero, .intro { grid-template-columns: minmax(0, 1fr); } }

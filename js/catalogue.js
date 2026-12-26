@@ -1,7 +1,7 @@
 // Product list: search, filter by size, and add items to the enquiry form.
 const box = document.getElementById("list"), $ = s => box.querySelector(s);
 const fixed = box.dataset.group, names = JSON.parse(box.dataset.names), slugs = fixed ? [fixed] : Object.keys(names);
-const KEY = "enquiry-draft", PAGE = 25;
+const KEY = "enquiry-draft", PAGE = 10;
 let items = [], shown = PAGE, group = fixed || "", ready = 0;
 
 const clean = s => s.toLowerCase().replace(/,(?=\d)/g, ".").replace(/\s+/g, " ");
@@ -45,6 +45,8 @@ function find() {
   return words.length ? [...hits.filter(first), ...hits.filter(i => !first(i))] : hits;
 }
 function draw() {
+  // The page lists ten items. The rest are found by searching.
+  const searching = $("#q").value.trim() || (sized && $("#d").value) || (!fixed && group);
   const hits = find(), body = $("tbody");
   body.replaceChildren(...hits.slice(0, shown).map(i => {
     const tr = document.createElement("tr");
@@ -61,16 +63,17 @@ function draw() {
     return tr;
   }));
   $("#count").textContent = ready < slugs.length ? "Loading the list" : hits.length
-    ? `${hits.length.toLocaleString("en-US")} ${hits.length === 1 ? "item" : "items"}${hits.length > shown ? `, showing the first ${shown}` : ""}`
+    ? searching ? `${hits.length.toLocaleString("en-US")} ${hits.length === 1 ? "item" : "items"} found${hits.length > shown ? `, showing the first ${shown}` : ""}`
+      : `Showing ${Math.min(shown, hits.length)} of ${hits.length.toLocaleString("en-US")} items. Search to find any of the others.`
     : "Nothing matches. Try fewer words, or the item number on the old part.";
-  $("#more").hidden = hits.length <= shown;
+  $("#more").hidden = !searching || hits.length <= shown;
 }
 const reset = () => { shown = PAGE; draw(); };
 let timer;
 $("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(reset, 120); });
 $("#g")?.addEventListener("change", e => { group = e.target.value; reset(); });
 $("#d")?.addEventListener("change", reset);
-$("#more").addEventListener("click", () => { shown += 50; draw(); });
+$("#more").addEventListener("click", () => { shown += 10; draw(); });
 document.querySelectorAll("[data-find]").forEach(b => b.addEventListener("click", () => {
   $("#q").value = b.dataset.find;
   if ($("#d")) $("#d").value = "";
