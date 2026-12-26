@@ -1233,3 +1233,122 @@ summary {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.steps {
+  list-style: none;
+  counter-reset: s;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px 46px;
+  margin: 40px 0 34px;
+  padding: 0;
+}
+.steps li {
+  position: relative;
+  padding-top: 14px;
+  border-top: 5px solid #edbf5d;
+  counter-increment: s;
+}
+.steps li b {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.steps li b::before {
+  content: counter(s) ". ";
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  right: -34px;
+  width: 16px;
+  height: 16px;
+  border: solid #a9c8e4;
+  border-width: 4px 4px 0 0;
+  transform: rotate(45deg);
+}
+.steps li.you {
+  border-color: #a9c8e4;
+}
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 38px;
+  }
+}
+@media (max-width: 600px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .steps li:not(:last-child)::after {
+    display: none;
+  }
+}
+
+.verdict {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #6d2f6b;
+}
+.verdict.ok {
+  color: #232c78;
+}
+
+.message {
+  padding: 18px 22px;
+  background: #fbf0d6;
+  margin-top: 22px;
+}
+
+.lined {
+  margin-top: 20px;
+}
+.lined th, .lined td {
+  border-color: #c9ccd6;
+  vertical-align: top;
+}
+.lined td:first-child {
+  font-weight: 500;
+}
+
+.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 20px;
+}
+@media (max-width: 860px) {
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mtc {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 26px 22px;
+  margin-top: 28px;
+  align-items: end;
+}
+.mtc span {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.mtc .fail {
+  color: #edbf5d;
+  font-weight: 500;
+}
+@media (max-width: 860px) {
+  .mtc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
