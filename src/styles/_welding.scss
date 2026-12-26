@@ -1,0 +1,87 @@
+@use "tokens" as *;
+
+// Process diagrams on the products page
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 28px; border-bottom: 1px solid #ffffff55;
+  button {
+    min-height: 48px; padding: 8px 0; border: 0; border-bottom: 4px solid transparent; background: none;
+    color: inherit; font: inherit; font-weight: 500; cursor: pointer;
+    &:hover { border-color: #ffffff88; }
+    &[aria-selected="true"] { border-color: colour("straw"); }
+  }
+}
+.process {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px 64px; align-items: center; margin-top: 28px;
+  svg { width: 100%; height: auto; }
+  text { font: 500 17px Fira, sans-serif; fill: #fff; }
+  dt { margin-top: 18px; color: colour("straw"); font-weight: 500; }
+  dd { margin: 2px 0 0; }
+  @include below($tablet) { grid-template-columns: minmax(0, 1fr); }
+}
+
+// Finder and enquiry
+details { margin-top: 18px; }
+summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 500; }
+.explorer { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); min-height: 420px; }
+.finder {
+  .questions { margin-top: 20px; border-color: colour("line"); }
+  .questions button { color: colour("ink"); border-color: colour("line");
+    &:hover, &[aria-pressed="true"] { color: colour("sky"); } }
+  th, td { border-color: colour("line"); vertical-align: top; }
+  td:first-child { font-weight: 500; white-space: nowrap; }
+  .barcol { width: 26%; vertical-align: middle; i { background: colour("sky"); } }
+  .explorer .note, .explorer .link { color: colour("soft"); }
+  @include below($tablet) { .explorer { grid-template-columns: minmax(0, 1fr); } }
+}
+.item { margin: 26px 0 0; padding: 18px 0 8px; border: 0; border-top: 3px solid colour("straw");
+  legend { float: left; width: 100%; font-weight: 800; font-size: 1.15rem; margin-bottom: 12px; }
+  .fields { clear: both; } }
+.check { display: flex; align-items: center; gap: 12px; min-height: 44px;
+  input { width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: colour("blue"); } }
+.button.quiet { margin-top: 18px; background: none; color: colour("ink"); box-shadow: inset 0 0 0 2px colour("ink");
+  &:hover { background: colour("ink"); color: #fff; } }
+.sheet { position: sticky; top: 24px; padding: clamp(22px, 3vw, 36px); background: colour("blue"); color: #fff;
+  h2 { font-size: 1.5rem; }
+  pre { margin: 18px 0 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 9em; }
+  .button { background: colour("straw"); color: colour("ink"); &:hover { background: #fff; } }
+  .link { color: #fff; }
+  @include below($tablet) { position: static; } }
+
+// Map
+.region { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px 72px; align-items: center;
+  svg { width: 100%; height: auto; }
+  .town { cursor: pointer;
+    circle { fill: #fff; stroke: colour("purple"); stroke-width: 5; }
+    text { font: 800 24px Fira, sans-serif; fill: colour("ink"); }
+    &[aria-pressed="true"] circle { fill: colour("purple"); }
+    &:focus { outline: none; }
+    &:focus-visible circle { stroke: colour("sky"); stroke-width: 9; } }
+  .sea { font: italic 500 20px Fira, sans-serif; fill: #fff; }
+  @include below($tablet) { grid-template-columns: minmax(0, 1fr); } }
+
+// Tools
+.gauge { width: 100%; margin-top: 22px;
+  .track { fill: colour("steel"); } .fill { fill: colour("sky"); } .over { fill: colour("purple"); }
+  path { stroke: colour("ink"); stroke-width: 3; }
+  text { font: 500 16px Fira, sans-serif; fill: colour("ink"); } }
+.blue .gauge { .track { fill: #ffffff2e; } .fill { fill: colour("pale"); } .over { fill: colour("straw"); }
+  path { stroke: #fff; } text { fill: #fff; } }
+.blue, .straw { input, select { border-color: transparent; } }
+.straw input, .straw select { border-color: #8d6c1f; }
+.triple { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  @include below($phone) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.costs { margin-top: 30px;
+  td, th { border-color: colour("line"); vertical-align: middle; }
+  input { min-height: 44px; margin: 0; text-align: right; min-width: 74px; }
+  td:first-child { font-weight: 800; white-space: nowrap; }
+  .best td { background: #fbf0d6; }
+  .best td:first-child { box-shadow: -14px 0 0 #fbf0d6; } }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 26px; a { padding: 8px 0; font-weight: 500; } }
+
+// Numbers a salesperson lives by
+.measures { margin: 34px 0 0; border-top: 2px solid colour("ink");
+  > div { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr); gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid colour("line"); }
+  dt { font-weight: 800; font-size: 1.15rem; } dd { margin: 0; }
+  @include below($tablet) { > div { grid-template-columns: minmax(0, 1fr); } } }
+.sectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 72px; margin-top: 36px;
+  h3 { font-size: 1.45rem; } @include below($phone) { grid-template-columns: minmax(0, 1fr); } }

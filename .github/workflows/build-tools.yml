@@ -1,0 +1,38 @@
+name: Build tools
+on:
+  push:
+    branches: ["build-tools"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dart-lang/setup-dart@v1
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "9.0.x" }
+      - name: Build
+        working-directory: src
+        run: |
+          mkdir -p ../built
+          npm install --no-audit --no-fund
+          npx sass --no-source-map --style=expanded styles/main.scss ../built/style.css
+          npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --jsx react-jsx --allowImportingTsExtensions react/explorer.tsx
+          npx vite build --mode quote
+          npx vite build --mode heat
+          cp dist/*.js ../built/
+          dart compile js -O2 --no-source-maps dart/carbon.dart -o ../built/carbon.js
+          rm -f ../built/*.deps
+          dotnet publish csharp -c Release -o /tmp/cost
+          rm -rf ../built/cost && cp -r /tmp/cost/wwwroot/_framework ../built/cost
+          rm -f ../built/cost/*.br ../built/cost/*.gz
+          ls -laR ../built
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f built && git commit -m "Built tools" && git push
