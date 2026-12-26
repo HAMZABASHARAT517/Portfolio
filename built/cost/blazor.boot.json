@@ -1,11 +1,11 @@
 {
   "mainAssemblyName": "cost",
   "resources": {
-    "hash": "sha256-rJD5QPOQZV6Cd6Zqsvg/IqFOy9KznYCNohBGFdYuss4=",
+    "hash": "sha256-Lst3AEb8vr60tLLEPdsm9eLtDawukGdSyz7YqHMlCX4=",
     "fingerprinting": {
       "System.Runtime.InteropServices.JavaScript.fb4cyj6tft.wasm": "System.Runtime.InteropServices.JavaScript.wasm",
       "System.Private.CoreLib.9kspu2fb5k.wasm": "System.Private.CoreLib.wasm",
-      "cost.qfymxv03bi.wasm": "cost.wasm",
+      "cost.lfc9igqj0z.wasm": "cost.wasm",
       "dotnet.js": "dotnet.js",
       "dotnet.native.1t8lwibe0f.js": "dotnet.native.js",
       "dotnet.runtime.33y5wagaqd.js": "dotnet.runtime.js",
@@ -25,7 +25,7 @@
       "System.Private.CoreLib.9kspu2fb5k.wasm": "sha256-J82jQnkGupXytjgg5358BE7LMgo3kH65wjwonCgn8RU="
     },
     "assembly": {
-      "cost.qfymxv03bi.wasm": "sha256-Kku6Big49UKHOo65BKHlhn8bujk3aEDrkvQ2CCf0nLA="
+      "cost.lfc9igqj0z.wasm": "sha256-MZlgFdgKwssnLIRRRo7rFfcu+ytC8Q20OjNEn1l2JlA="
     }
   },
   "cacheBootResources": true,

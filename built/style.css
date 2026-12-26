@@ -55,6 +55,10 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
+p, li, dd {
+  text-wrap: pretty;
+}
+
 h1 {
   font-size: clamp(2.1rem, 4.6vw, 3.35rem);
 }
@@ -117,6 +121,10 @@ img {
 .purple {
   background: var(--purple);
   color: #fff;
+}
+
+.straw a:not(.button) {
+  color: var(--ink);
 }
 
 .blue a:not(.button), .purple a:not(.button) {
@@ -566,6 +574,7 @@ input, select, textarea {
 }
 
 .figure {
+  clear: both;
   font-size: clamp(3rem, 7vw, 5rem);
   font-weight: 800;
   line-height: 1;
@@ -657,7 +666,6 @@ th {
   text-align: left;
   font-weight: 500;
   vertical-align: bottom;
-  overflow-wrap: anywhere;
 }
 
 th, td {
@@ -723,6 +731,10 @@ th, td {
   margin-right: 8px;
   background: var(--c);
   vertical-align: -1px;
+}
+
+#joint {
+  margin-bottom: 22px;
 }
 
 #joint text {
@@ -887,6 +899,11 @@ th, td {
 .process text {
   font: 500 17px Fira, sans-serif;
   fill: #fff;
+}
+@media (max-width: 600px) {
+  .process text {
+    font-size: 25px;
+  }
 }
 .process dt {
   margin-top: 18px;
@@ -1083,6 +1100,9 @@ summary {
 .gauge .over {
   fill: #6d2f6b;
 }
+.gauge {
+  overflow: visible;
+}
 .gauge path {
   stroke: #1b2250;
   stroke-width: 3;
@@ -1090,6 +1110,11 @@ summary {
 .gauge text {
   font: 500 16px Fira, sans-serif;
   fill: #1b2250;
+}
+@media (max-width: 600px) {
+  .gauge text {
+    font-size: 26px;
+  }
 }
 
 .blue .gauge .track {
@@ -1138,7 +1163,15 @@ summary {
   min-height: 44px;
   margin: 0;
   text-align: right;
-  min-width: 74px;
+  width: 104px;
+  padding-inline: 8px;
+  margin-left: auto;
+  display: block;
+}
+@media (max-width: 600px) {
+  .costs input {
+    width: 66px;
+  }
 }
 .costs td:first-child {
   font-weight: 800;
