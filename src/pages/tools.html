@@ -6,7 +6,7 @@ scripts: tools heat
 <section class="blue" style="padding:clamp(48px,7vw,80px) 0 clamp(28px,4vw,44px)">
   <div class="wrap">
     <h1>Welding calculators for buyers and engineers</h1>
-    <p class="lead">Four quick checks I use when I quote. They give estimates to plan with. Your qualified welding procedure always comes first.</p>
+    <p class="lead">Four quick checks to make before you order. They give estimates to plan with. Your qualified welding procedure always comes first.</p>
     <nav class="jump" aria-label="Calculators"><a href="#filler">Filler quantity</a><a href="#heatinput">Heat input</a><a href="#ce">Carbon equivalent</a><a href="#cost">Process cost</a></nav>
   </div>
 </section>
@@ -77,7 +77,7 @@ scripts: tools heat
         <label>Weld metal needed, kg<input id="k-metal" type="number" min="0.1" max="100000" step="any" inputmode="decimal" value="100"></label>
         <label>Welder cost, SAR per hour<input id="k-rate" type="number" min="1" max="2000" step="any" inputmode="decimal" value="45"></label>
       </div>
-      <div class="scroll"><table class="costs"><thead><tr><th>Process</th><th class="num">Filler, SAR/kg</th><th class="num">Deposit, kg/h</th><th class="num">Arc on, %</th><th class="num">Hours</th><th class="num">Filler</th><th class="num">Labour</th><th class="num">Total, SAR</th></tr></thead><tbody id="costrows"></tbody></table></div>
+      <div class="scroll"><table class="costs"><thead><tr><th>Process</th><th class="num">Total, SAR</th><th class="num">Filler, SAR/kg</th><th class="num">Deposit, kg/h</th><th class="num">Arc on, %</th><th class="num">Hours</th><th class="num">Filler</th><th class="num">Labour</th></tr></thead><tbody id="costrows"></tbody></table></div>
       <p id="costsay" class="lead" aria-live="polite">Loading the comparison</p>
       <p class="note">Prices, rates and arc-on time are example values, not quotations. Change them to match your shop. Gas, power and equipment are not included.</p>
     </form>

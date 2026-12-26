@@ -5,13 +5,13 @@ import { run, type Result, type Table, type Value } from "./sql";
 const QUESTIONS: { ask: string; sql: string }[] = [
   {
     ask: "What welds 316L stainless?",
-    sql: `SELECT Classification, Process, Min_ksi, Notes
+    sql: `SELECT Code, Process, Min_ksi, Notes
 FROM Fillers
 WHERE Base_metal LIKE '%316L%'`,
   },
   {
     ask: "How do I join stainless to carbon steel?",
-    sql: `SELECT Classification, Process, Base_metal, Notes
+    sql: `SELECT Code, Process, Base_metal, Notes
 FROM Fillers
 WHERE Base_metal LIKE '%to carbon steel%'
    OR Notes LIKE '%dissimilar%'
@@ -19,26 +19,26 @@ WHERE Base_metal LIKE '%to carbon steel%'
   },
   {
     ask: "Which fillers suit chrome-moly pipe?",
-    sql: `SELECT Classification, Process, Base_metal, Min_ksi
+    sql: `SELECT Code, Process, Base_metal, Min_ksi
 FROM Fillers
 WHERE Base_metal LIKE 'Chrome-moly%'
 ORDER BY Base_metal, Process`,
   },
   {
     ask: "Which stick electrodes are strongest?",
-    sql: `SELECT Classification, Base_metal, Min_ksi
+    sql: `SELECT Code, Base_metal, Min_ksi
 FROM Fillers
 WHERE Process = 'Stick' AND Min_ksi IS NOT NULL
-ORDER BY Min_ksi DESC, Classification
+ORDER BY Min_ksi DESC, Code
 LIMIT 10`,
   },
 ];
 
 const searchSql = (text: string) => {
   const like = `LIKE '%${text.trim().replace(/'/g, "''")}%'`;
-  return `SELECT Classification, Process, Base_metal, Notes
+  return `SELECT Code, Process, Base_metal, Notes
 FROM Fillers
-WHERE Classification ${like}
+WHERE Code ${like}
    OR Base_metal ${like}
    OR Process ${like}
    OR Notes ${like}`;
@@ -134,7 +134,7 @@ function Explorer({ table }: { table: Table }) {
 const host = document.getElementById("explorer");
 if (host) {
   fetch("data/fillers.json").then(r => r.json()).then((data: Value[][]) => {
-    const columns = ["Classification", "Spec", "Process", "Base_metal", "Min_ksi", "Notes"];
+    const columns = ["Code", "Spec", "Process", "Base_metal", "Min_ksi", "Notes"];
     const table: Table = {
       name: "Fillers",
       columns,

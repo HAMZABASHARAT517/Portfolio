@@ -14,6 +14,7 @@
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px 64px; align-items: center; margin-top: 28px;
   svg { width: 100%; height: auto; }
   text { font: 500 17px Fira, sans-serif; fill: #fff; }
+  @include below($phone) { text { font-size: 25px; } }
   dt { margin-top: 18px; color: colour("straw"); font-weight: 500; }
   dd { margin: 2px 0 0; }
   @include below($tablet) { grid-template-columns: minmax(0, 1fr); }
@@ -62,8 +63,10 @@ summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 500; 
 // Tools
 .gauge { width: 100%; margin-top: 22px;
   .track { fill: colour("steel"); } .fill { fill: colour("sky"); } .over { fill: colour("purple"); }
+  overflow: visible;
   path { stroke: colour("ink"); stroke-width: 3; }
-  text { font: 500 16px Fira, sans-serif; fill: colour("ink"); } }
+  text { font: 500 16px Fira, sans-serif; fill: colour("ink"); }
+  @include below($phone) { text { font-size: 26px; } } }
 .blue .gauge { .track { fill: #ffffff2e; } .fill { fill: colour("pale"); } .over { fill: colour("straw"); }
   path { stroke: #fff; } text { fill: #fff; } }
 .blue, .straw { input, select { border-color: transparent; } }
@@ -72,7 +75,8 @@ summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 500; 
   @include below($phone) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .costs { margin-top: 30px;
   td, th { border-color: colour("line"); vertical-align: middle; }
-  input { min-height: 44px; margin: 0; text-align: right; min-width: 74px; }
+  input { min-height: 44px; margin: 0; text-align: right; width: 104px; padding-inline: 8px; margin-left: auto; display: block;
+    @include below($phone) { width: 66px; } }
   td:first-child { font-weight: 800; white-space: nowrap; }
   .best td { background: #fbf0d6; }
   .best td:first-child { box-shadow: -14px 0 0 #fbf0d6; } }

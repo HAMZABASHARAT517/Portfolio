@@ -2,6 +2,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 Fira, "Fira Sans", "Segoe UI", sans-serif; overflow-x: clip; }
 h1, h2, h3 { font-weight: 800; line-height: 1.08; letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
 h1 { font-size: clamp(2.1rem, 4.6vw, 3.35rem); }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
 h3 { font-size: 1.3rem; line-height: 1.2; }
@@ -16,6 +17,7 @@ img { height: auto; }
 .blue { background: var(--blue); color: #fff; }
 .straw { background: var(--straw); }
 .purple { background: var(--purple); color: #fff; }
+.straw a:not(.button) { color: var(--ink); }
 .blue a:not(.button), .purple a:not(.button) { color: #fff; }
 .blue :focus-visible, .purple :focus-visible { outline-color: var(--straw); }
 .lead { font-size: 1.18rem; }
@@ -101,7 +103,7 @@ label, .label { display: block; font-weight: 500; }
 input, select, textarea { width: 100%; min-height: 46px; margin-top: 6px; padding: 9px 12px; border: 1.5px solid #7d83a5; border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1.45; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; align-items: end; }
 .fields .full { grid-column: 1 / -1; }
-.figure { font-size: clamp(3rem, 7vw, 5rem); font-weight: 800; line-height: 1; margin: 6px 0 0; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.figure { clear: both; font-size: clamp(3rem, 7vw, 5rem); font-weight: 800; line-height: 1; margin: 6px 0 0; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 22px 0 0; }
 .facts dd { margin: 0; font-weight: 800; font-size: 1.35rem; }
 .explorer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 64px); margin-top: 32px; min-height: 480px; }
@@ -113,7 +115,7 @@ input, select, textarea { width: 100%; min-height: 46px; margin-top: 6px; paddin
 .error { background: var(--straw); color: var(--ink); padding: 14px 18px; margin: 0; }
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .98rem; font-variant-numeric: tabular-nums; }
-th { text-align: left; font-weight: 500; vertical-align: bottom; overflow-wrap: anywhere; }
+th { text-align: left; font-weight: 500; vertical-align: bottom; }
 th, td { padding: 8px 14px 8px 0; border-bottom: 1px solid #ffffff38; }
 .num { text-align: right; }
 .barcol { width: 34%; padding-right: 0; }
@@ -125,6 +127,7 @@ th, td { padding: 8px 14px 8px 0; border-bottom: 1px solid #ffffff38; }
 #histogram .goal { stroke: var(--purple); stroke-width: 3; }
 .key { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .key span::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 8px; background: var(--c); vertical-align: -1px; }
+#joint { margin-bottom: 22px; }
 #joint text { font: 500 15px Fira, sans-serif; fill: var(--ink); }
 
 /* Contact and Markdown page */
