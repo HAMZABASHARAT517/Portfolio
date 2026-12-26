@@ -1,0 +1,250 @@
+[
+[
+"E6010",
+"AWS A5.1",
+"Stick",
+"Carbon steel",
+60,
+"Cellulosic. Deep penetration for pipe root passes."
+],
+[
+"E6013",
+"AWS A5.1",
+"Stick",
+"Carbon steel",
+60,
+"Rutile. Easy to run on light fabrication and repairs."
+],
+[
+"E7018",
+"AWS A5.1",
+"Stick",
+"Carbon steel",
+70,
+"Low hydrogen. The usual choice for structural and pressure work."
+],
+[
+"E7024",
+"AWS A5.1",
+"Stick",
+"Carbon steel",
+70,
+"Iron powder. Fast fillets, flat and horizontal only."
+],
+[
+"ER70S-2",
+"AWS A5.18",
+"TIG",
+"Carbon steel",
+70,
+"Deoxidised rod, common for pipe roots."
+],
+[
+"ER70S-6",
+"AWS A5.18",
+"MIG/MAG",
+"Carbon steel",
+70,
+"General purpose solid wire. Also sold as TIG rod."
+],
+[
+"E71T-1C",
+"AWS A5.20",
+"Flux-cored",
+"Carbon steel",
+70,
+"All-position rutile wire with CO2 shielding."
+],
+[
+"E71T-8",
+"AWS A5.20",
+"Flux-cored",
+"Carbon steel",
+70,
+"Self-shielded, for site work without gas."
+],
+[
+"E81T1-Ni1",
+"AWS A5.29",
+"Flux-cored",
+"Low-temperature steel",
+80,
+"About 1% nickel for toughness in the cold."
+],
+[
+"E8018-B2",
+"AWS A5.5",
+"Stick",
+"Chrome-moly P11 (1.25Cr-0.5Mo)",
+80,
+"Low hydrogen. Needs preheat and usually heat treatment."
+],
+[
+"ER80S-B2",
+"AWS A5.28",
+"TIG",
+"Chrome-moly P11 (1.25Cr-0.5Mo)",
+80,
+"Rod for P11 pipe roots."
+],
+[
+"E9018-B3",
+"AWS A5.5",
+"Stick",
+"Chrome-moly P22 (2.25Cr-1Mo)",
+90,
+"Low hydrogen. Needs preheat and usually heat treatment."
+],
+[
+"ER90S-B3",
+"AWS A5.28",
+"TIG",
+"Chrome-moly P22 (2.25Cr-1Mo)",
+90,
+"Rod for P22 pipe roots."
+],
+[
+"E308L-16",
+"AWS A5.4",
+"Stick",
+"Stainless 304L",
+75,
+"Low carbon, for 304 and 304L."
+],
+[
+"ER308L",
+"AWS A5.9",
+"TIG",
+"Stainless 304L",
+null,
+"Low carbon rod. Also sold as MIG wire."
+],
+[
+"E308LT1-1",
+"AWS A5.22",
+"Flux-cored",
+"Stainless 304L",
+75,
+"All-position wire with CO2 shielding."
+],
+[
+"E316L-16",
+"AWS A5.4",
+"Stick",
+"Stainless 316L",
+70,
+"Molybdenum bearing, for 316 and 316L."
+],
+[
+"ER316L",
+"AWS A5.9",
+"TIG",
+"Stainless 316L",
+null,
+"Low carbon rod. Also sold as MIG wire."
+],
+[
+"E316LT1-1",
+"AWS A5.22",
+"Flux-cored",
+"Stainless 316L",
+70,
+"All-position wire with CO2 shielding."
+],
+[
+"E309L-16",
+"AWS A5.4",
+"Stick",
+"Stainless to carbon steel",
+75,
+"For dissimilar joints and buffer layers."
+],
+[
+"ER309L",
+"AWS A5.9",
+"TIG",
+"Stainless to carbon steel",
+null,
+"For dissimilar joints and buffer layers."
+],
+[
+"E2209-16",
+"AWS A5.4",
+"Stick",
+"Duplex 2205",
+100,
+"For duplex stainless pipe and vessels."
+],
+[
+"ER2209",
+"AWS A5.9",
+"TIG",
+"Duplex 2205",
+null,
+"For duplex stainless pipe and vessels."
+],
+[
+"ENiCrMo-3",
+"AWS A5.11",
+"Stick",
+"Nickel alloy 625",
+110,
+"For alloy 625, overlay and dissimilar joints."
+],
+[
+"ERNiCrMo-3",
+"AWS A5.14",
+"TIG",
+"Nickel alloy 625",
+null,
+"For alloy 625, overlay and dissimilar joints."
+],
+[
+"ENiCrFe-3",
+"AWS A5.11",
+"Stick",
+"Nickel alloy 600",
+80,
+"Also joins stainless to low-alloy steel for hot service."
+],
+[
+"ERNiCr-3",
+"AWS A5.14",
+"TIG",
+"Nickel alloy 600",
+null,
+"Also joins stainless to low-alloy steel for hot service."
+],
+[
+"ERCuNi",
+"AWS A5.7",
+"TIG",
+"Copper-nickel 90/10 and 70/30",
+null,
+"For seawater piping."
+],
+[
+"ER4043",
+"AWS A5.10",
+"MIG/MAG",
+"Aluminium 6xxx",
+null,
+"Silicon type. Also sold as TIG rod."
+],
+[
+"ER5356",
+"AWS A5.10",
+"MIG/MAG",
+"Aluminium 5xxx and 6xxx",
+null,
+"Magnesium type, stronger than 4043."
+],
+[
+"ENi-CI",
+"AWS A5.15",
+"Stick",
+"Cast iron",
+null,
+"Nickel core, machinable repairs."
+]
+]

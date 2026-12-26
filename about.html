@@ -1,366 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About - Hamza Basharat</title>
-<style>
-/* Reset & body */
-* { margin:0; padding:0; box-sizing:border-box; }
-body, html { height:100%; font-family:'Segoe UI', sans-serif; background:#000; color:#fff; overflow-x:hidden; scroll-behavior:smooth; }
-body { height:auto; }
-
-/* Header same as index.html */
-header {
-  position: fixed;
-  top:0; left:0; width:100%;
-  display:flex; justify-content:space-between; align-items:center;
-  padding:20px 40px; background:rgba(0,0,0,0.7); z-index:1000;
-}
-header .logo { font-size:1.5em; font-weight:bold; color:white; }
-.top-nav { display:flex; align-items:center; flex-wrap:wrap; }
-.top-nav a {
-  color:white; margin-left:18px; text-decoration:none;
-  padding:6px 12px; border-radius:6px; transition:0.25s; font-size:0.95em;
-}
-.top-nav a:hover { background:#0077b6; }
-
-/* Footer same as index.html */
-footer {
-  position: fixed; bottom:0; left:0; width:100%;
-  display:flex; justify-content:space-between; align-items:center;
-  padding:10px 40px; background:rgba(0,0,0,0.85); color:white; font-size:0.9em; z-index:1000;
-}
-footer a { margin-left:15px; color:white; text-decoration:none; }
-footer a:hover { color:#00bcd4; }
-
-/* Main */
-main {
-  padding:140px 40px 100px 40px;
-  max-width:1200px; margin:auto;
-}
-
-/* Heading */
-h1 { text-align:center; font-size:2.5em; font-weight:bold; margin-bottom:50px; color:#00bcd4; }
-
-/* About section */
-.about-container { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:30px; margin-bottom:60px; }
-.about-text { flex:1.4; min-width:300px; }
-.about-text h2 { font-weight:bold; font-size:1.8em; margin-bottom:5px; }
-.about-text .tagline { color:#00bcd4; font-size:1.05em; margin-bottom:18px; }
-.about-text p { line-height:1.6; font-size:1.05em; margin-bottom:10px; }
-.about-text a { color:#00bcd4; text-decoration:none; }
-.about-text a:hover { text-decoration:underline; }
-.about-photo { flex:1; min-width:250px; text-align:center; }
-.about-photo img { width:100%; max-width:380px; aspect-ratio:1/1; object-fit:cover; object-position:center top; border-radius:15px; border:2px solid #00bcd4; box-shadow:0 0 30px rgba(0,188,212,0.25); }
-
-/* Sections */
-section { margin-bottom:55px; }
-section h3 {
-  font-size:1.6em; color:#00bcd4; margin-bottom:20px;
-  padding-bottom:8px; border-bottom:1px solid rgba(0,188,212,0.35);
-}
-section > p { line-height:1.7; font-size:1.05em; }
-
-/* Stats */
-.stats { display:flex; flex-wrap:wrap; gap:20px; margin-top:25px; }
-.stat {
-  flex:1; min-width:180px; background:#0d0d0d; border:1px solid #1f2f33;
-  border-radius:12px; padding:18px; text-align:center;
-}
-.stat .num { font-size:1.7em; font-weight:bold; color:#00bcd4; }
-.stat .label { font-size:0.9em; color:#bbb; margin-top:4px; }
-
-/* Skills */
-.skills-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; }
-.skill-card { background:#0d0d0d; border:1px solid #1f2f33; border-radius:12px; padding:20px; transition:0.25s; }
-.skill-card:hover { border-color:#00bcd4; transform:translateY(-3px); }
-.skill-card h4 { color:#fff; margin-bottom:12px; font-size:1.1em; }
-.tags { display:flex; flex-wrap:wrap; gap:8px; }
-.tags span { background:rgba(0,119,182,0.2); border:1px solid rgba(0,188,212,0.4); padding:4px 10px; border-radius:20px; font-size:0.85em; }
-
-/* Timeline */
-.timeline { border-left:2px solid #00bcd4; padding-left:25px; }
-.job { position:relative; margin-bottom:35px; }
-.job::before {
-  content:''; position:absolute; left:-33px; top:6px;
-  width:12px; height:12px; background:#00bcd4; border-radius:50%;
-}
-.job h4 { font-size:1.2em; }
-.job .company { color:#00bcd4; margin:3px 0; }
-.job .date { color:#aaa; font-size:0.9em; margin-bottom:10px; }
-.job ul { margin-left:18px; }
-.job li { line-height:1.6; margin-bottom:6px; font-size:1em; }
-
-/* Achievements */
-.achievement { background:#0d0d0d; border-left:4px solid #00bcd4; border-radius:8px; padding:18px 20px; margin-bottom:18px; }
-.achievement h4 { margin-bottom:8px; color:#00bcd4; }
-.achievement p { line-height:1.6; }
-
-/* Education / certs */
-.two-col { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:30px; }
-.edu-item { margin-bottom:18px; }
-.edu-item h4 { font-size:1.1em; }
-.edu-item p { color:#bbb; line-height:1.5; }
-.cert-list { list-style:none; }
-.cert-list li { padding:8px 0; border-bottom:1px solid #1a1a1a; }
-.cert-list li::before { content:'✔ '; color:#00bcd4; }
-
-/* Responsive */
-@media(max-width:768px){
-  .about-container { flex-direction:column; text-align:center; }
-  .about-text, .about-photo { text-align:center; }
-  header { padding:15px 20px; }
-  .top-nav a { margin-left:10px; padding:5px 10px; font-size:0.9em; }
-  main { padding:120px 20px 90px 20px; }
-  footer { padding:10px 20px; font-size:0.8em; }
-  h1 { font-size:2em; }
-}
-</style>
+<meta charset="utf-8">
+<title>About Hamza Basharat | Welding sales, Jeddah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Experience, skills, certifications and education of Hamza Basharat, welding business development specialist in Jeddah.">
+<meta property="og:title" content="About Hamza Basharat | Welding sales, Jeddah">
+<meta property="og:description" content="Experience, skills, certifications and education of Hamza Basharat, welding business development specialist in Jeddah.">
+<meta property="og:image" content="https://hamzabasharat517.github.io/Portfolio/images/profile.jpg">
+<meta property="og:url" content="https://hamzabasharat517.github.io/Portfolio/about.html">
+<meta name="theme-color" content="#232c78">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fira-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<header>
-  <div class="logo">Hamza Basharat</div>
-  <nav class="top-nav">
-    <a href="index.html">Home</a>
-    <a href="work.html">Work</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="certifications.html">Certifications</a>
-    <a href="contact.html">Contact</a>
-    <a href="https://github.com/HAMZABASHARAT517" target="_blank">GitHub</a>
-  </nav>
-</header>
-
-<main>
-  <h1>Who I Am?</h1>
-
-  <!-- Intro -->
-  <div class="about-container">
-    <div class="about-text">
-      <h2>Hamza Basharat</h2>
-      <p class="tagline">Business Development | Technical Sales Engineer | Key Account Manager</p>
-      <p><strong>Role:</strong> Business Development Specialist (Technical Sales &amp; Commercial Operations)</p>
-      <p><strong>Company:</strong> Spark Weld Trading Company, Jeddah</p>
-      <p><strong>Location:</strong> Jeddah, Saudi Arabia</p>
-      <p><strong>Languages:</strong> English, Urdu, Arabic</p>
-      <p><strong>Email:</strong> <a href="mailto:ch7777467@gmail.com">ch7777467@gmail.com</a></p>
-      <p><strong>Phone:</strong> <a href="tel:+966535097035">0535097035</a></p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="index.html">Hamza Basharat</a><nav aria-label="Main"><a href="products.html">Products</a><a href="industries.html">Industries</a><a href="tools.html">Tools</a><a href="growth.html">Growth</a><a href="guide.html">Guide</a><a href="about.html" aria-current=page>About</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+<section class="blue">
+  <div class="wrap intro">
+    <div>
+      <h1>A computer scientist who went into welding sales</h1>
+      <p class="lead">I combine key account management with practical business analytics. I lead the full sales cycle from customer needs to delivery, and I use SQL, Power BI, Excel and Python to analyze sales performance, find growth opportunities and support commercial decisions.</p>
+      <p>I work with ESAB products every day and also know the Böhler, Miller, Kemppi and Fronius ranges. Based in Jeddah. I speak English, Urdu and Arabic.</p>
+      <div class="actions"><a class="button" href="resume.pdf">Read my resume (PDF)</a><a href="https://www.linkedin.com/in/hamza-302yu">LinkedIn</a></div>
     </div>
-    <div class="about-photo">
-      <img src="images/profile.png" alt="Hamza Basharat Photo">
-    </div>
+    <img src="images/profile.jpg" width="699" height="835" alt="Portrait of Hamza Basharat">
   </div>
+</section>
 
-  <!-- Summary -->
-  <section id="summary">
-    <h3>Professional Summary</h3>
-    <p>
-      Results-driven business development and technical sales professional who builds and grows key accounts
-      across industrial, fabrication, maintenance and oil and gas customers, including ESAB welding and industrial
-      solutions. I manage key accounts against annual sales targets and lead the full sales cycle,
-      from customer requirements and quotations to sourcing, order tracking, SABER/SASO compliance and delivery.
-      With a Computer Science degree and IBM-certified data skills, I apply business growth analysis, using sales
-      data, dashboards and KPI reporting to identify growth opportunities, close performance gaps and support
-      commercial decisions. Former Secretary General of UCPMUN, where I directed teams and a full conference.
-    </p>
-  </section>
+<section class="band wrap">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <div class="job"><p class="when">March 2026 to present<br>Jeddah, Saudi Arabia</p><div>
+      <h3>Business Development Specialist, Spark Weld Trading Company</h3>
+      <ul>
+        <li>Manage industrial, fabrication, maintenance and oil and gas accounts against an annual sales target.</li>
+        <li>Seek new welding and cutting customers in the Western Region, with priority on Jeddah, Yanbu and Rabigh.</li>
+        <li>Lead sales of ESAB welding machines, plasma cutting equipment and consumables from first requirement to delivery.</li>
+        <li>Assess customer applications and base materials, then recommend the right equipment and consumables.</li>
+        <li>Prepare RFQs, quotations and technical-commercial pricing proposals.</li>
+        <li>Build data analysis dashboards from company Zoho data using Python and SQL.</li>
+        <li>Built and maintain an Excel database of ESAB ranges for fast, accurate quotations.</li>
+        <li>Manage purchase orders, stock transfers and delivery with supplier, logistics and warehouse teams.</li>
+        <li>Coordinate SABER/SASO compliance, import and export documents, and material test certificates by lot number.</li>
+      </ul></div></div>
+    <div class="job"><p class="when">March 2025 to January 2026<br>Lahore, Pakistan</p><div>
+      <h3>Business Development Consultant, Ghulabzai Group</h3>
+      <ul>
+        <li>Analyzed sales and customer data to identify growth opportunities, performance gaps and the products and customers with the most potential.</li>
+        <li>Built Power BI dashboards and Excel reports that showed management where to focus sales effort.</li>
+        <li>Tracked sales performance against targets using Power BI, Excel and SQL.</li>
+        <li>Turned analysis into practical recommendations that supported growth and sales decisions.</li>
+        <li>Automated recurring Excel and Power BI reports, freeing time for customer and sales work.</li>
+      </ul></div></div>
+    <div class="job"><p class="when">January 2024 to April 2026<br>Lahore, Pakistan</p><div>
+      <h3>Data Engineer, Cloud Pacer</h3>
+      <ul>
+        <li>Worked with analysts and business teams to turn their data needs into decision-ready reports.</li>
+        <li>Built data pipelines and SQL workflows that supplied accurate, timely data for business reporting.</li>
+        <li>Cleaned and validated the business data behind sales and growth decisions.</li>
+        <li>Automated recurring data and reporting tasks, cutting manual work and speeding up reporting.</li>
+      </ul></div></div>
+  </div>
+</section>
 
-  <!-- Skills -->
-  <section id="skills">
-    <h3>Core Skills</h3>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h4>Business Development</h4>
-        <div class="tags">
-          <span>New Customer Acquisition</span><span>Lead Generation</span><span>Market &amp; Competitor Analysis</span>
-          <span>Sales Pipeline Management</span><span>Account Growth</span><span>Sales Strategy</span>
-          <span>Opportunity &amp; Tender Tracking</span><span>Customer Relationship Building</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Products &amp; Equipment</h4>
-        <div class="tags">
-          <span>ESAB</span><span>Böhler</span><span>Miller</span><span>Kemppi</span><span>Fronius</span>
-          <span>ESAB Plasma Cutting</span><span>TIG Rods</span><span>Stick Electrodes (MMA)</span>
-          <span>Flux-Cored Wires</span><span>Stainless Steel &amp; Nickel Alloy Consumables</span>
-          <span>Product Selection by Application</span><span>Technical Recommendations</span>
-          <span>ESAB Sourcing &amp; Procurement</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Sales &amp; Account Management</h4>
-        <div class="tags">
-          <span>Technical Sales</span><span>Key Account Management</span><span>Customer Needs Analysis</span>
-          <span>Technical-Commercial Proposals</span><span>Customer Follow-up</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Business Growth Analysis</h4>
-        <div class="tags">
-          <span>Growth Opportunity Identification</span><span>Sales Performance Analysis</span>
-          <span>Performance Gap Analysis</span><span>Sales Dashboards</span><span>KPI Reporting</span>
-          <span>Data-Driven Decision Making</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Commercial</h4>
-        <div class="tags">
-          <span>RFQ Management</span><span>Quotation &amp; Pricing</span><span>Negotiation</span>
-          <span>Order Management</span><span>Purchase Orders</span><span>Supplier Management</span>
-          <span>Sales Reporting</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Supply Chain &amp; Compliance</h4>
-        <div class="tags">
-          <span>Procurement</span><span>Import &amp; Export</span><span>Logistics Coordination</span>
-          <span>Inventory Management</span><span>SABER/SASO Compliance</span>
-          <span>Material Test Certificates</span><span>Shipping Documentation</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Sales Tools &amp; Data Skills</h4>
-        <div class="tags">
-          <span>Zoho CRM</span><span>Zoho Books</span><span>Salesforce</span><span>SAP</span><span>Odoo</span>
-          <span>Microsoft Excel</span><span>Power BI</span><span>SQL</span><span>Python</span>
-          <span>Sales Analytics</span><span>Product Databases</span>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band straw">
+  <div class="wrap">
+    <h2>What I bring</h2>
+    <dl class="skills">
+      <div><dt>Business development</dt><dd>New customer acquisition, lead generation, sales pipeline, key account management and growth, sales strategy, market and competitor analysis, opportunity and tender tracking.</dd></div>
+      <div><dt>Business analytics</dt><dd>Growth and sales performance analysis, performance gap analysis, KPI reporting, sales dashboards, data visualization, data cleaning and validation.</dd></div>
+      <div><dt>Commercial management</dt><dd>Technical sales, customer needs analysis, RFQs, quotation and pricing, proposals, negotiation, purchase orders, supplier management.</dd></div>
+      <div><dt>Tools</dt><dd>Power BI, Microsoft Excel, SQL, Python, Zoho CRM, Zoho Books, Salesforce, SAP, Odoo.</dd></div>
+      <div><dt>Supply chain and compliance</dt><dd>Procurement, import and export, logistics, inventory, SABER/SASO compliance, material test certificates, shipping documents.</dd></div>
+      <div><dt>Welding products</dt><dd>Welding and plasma cutting equipment, TIG rods, MMA stick electrodes, flux-cored wires, stainless steel and nickel alloys. ESAB, Böhler, Miller, Kemppi and Fronius.</dd></div>
+    </dl>
+  </div>
+</section>
 
-  <!-- Experience -->
-  <section id="experience">
-    <h3>Professional Experience</h3>
-    <div class="timeline">
-
-      <div class="job">
-        <h4>Business Development Specialist (Technical Sales &amp; Commercial Operations)</h4>
-        <div class="company">Spark Weld Trading Company, Jeddah, Saudi Arabia</div>
-        <div class="date">March 2026 – Present</div>
-        <ul>
-          <li>Sell ESAB welding machines, plasma cutting equipment and consumables to industrial, fabrication, maintenance and oil and gas customers across the region.</li>
-          <li>Manage key accounts against annual sales targets.</li>
-          <li>Assess customer welding requirements and recommend the right ESAB equipment, consumables and technical solution.</li>
-          <li>Prepare RFQs, quotations, pricing proposals and technical-commercial offers.</li>
-          <li>Source and procure ESAB products, and track open orders, delivery dates and stock availability to keep customers supplied.</li>
-          <li>Manage purchase orders, stock transfers, order execution and delivery coordination with ESAB, logistics and warehouse teams.</li>
-          <li>Handle import and export documents, including commercial invoices, packing lists and shipping documents.</li>
-          <li>Coordinate SABER/SASO compliance and request product and material test certificates by lot number for imported ESAB shipments.</li>
-          <li>Maintain an ESAB equipment database in Excel for fast product lookup and quotation preparation.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <h4>Business Development Consultant</h4>
-        <div class="company">Ghulabzai Group, Lahore, Pakistan</div>
-        <div class="date">March 2025 – January 2026</div>
-        <ul>
-          <li>Performed business growth analysis on sales and customer data to identify growth opportunities, performance gaps and the products and customers with the most potential.</li>
-          <li>Built Power BI dashboards and Excel reports that gave management clear sales visibility to decide where to focus.</li>
-          <li>Prepared KPI and performance reports that tracked sales performance against business targets.</li>
-          <li>Automated recurring reports with Excel and Power BI, freeing time for customer and sales work.</li>
-          <li>Turned growth analysis into practical recommendations that supported business growth and sales decisions.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <h4>Data Engineer</h4>
-        <div class="company">Cloud Pacer, Lahore, Pakistan</div>
-        <div class="date">January 2024 – April 2026</div>
-        <ul>
-          <li>Built data pipelines and SQL workflows that supplied accurate, timely data for business reporting and decisions.</li>
-          <li>Cleaned and validated business data so management could trust the numbers behind sales and growth decisions.</li>
-          <li>Automated recurring data and reporting tasks to cut manual work and speed up reporting.</li>
-          <li>Worked with analysts and business teams to turn their data needs into reports that supported business decisions.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Achievements -->
-  <section id="achievements">
-    <h3>Key Achievements</h3>
-    <div class="achievement">
-      <h4>ESAB Sourcing and Product Supply</h4>
-      <p>Led ESAB product sourcing and procurement across welding machines, plasma cutting equipment and consumables, tracking stock availability and delivery dates so customer orders were fulfilled on time.</p>
-    </div>
-    <div class="achievement">
-      <h4>Product Knowledge</h4>
-      <p>Strong working knowledge of ESAB, Böhler, Miller, Kemppi and Fronius equipment and consumables. Matched customer applications and base materials to the right machine, TIG rod, stick electrode, flux-cored wire or stainless steel and nickel alloy consumable, and kept an Excel database of ESAB ranges for accurate quotations.</p>
-    </div>
-    <div class="achievement">
-      <h4>Business Growth Analysis</h4>
-      <p>Performed business growth analysis on sales and customer data to identify growth opportunities, performance gaps and the products and customers with the most potential. Built Power BI dashboards, Excel reports and KPI reports in Power BI, Excel and SQL that tracked sales performance against targets and gave management clear visibility to decide where to focus.</p>
-    </div>
-  </section>
-
-  <!-- Education & Certifications -->
-  <section id="education">
-    <h3>Education &amp; Certifications</h3>
-    <div class="two-col">
-      <div>
-        <div class="edu-item">
-          <h4>Bachelor of Science in Computer Science</h4>
-          <p>University of Central Punjab<br>March 2021 – January 2025<br>Focus: Data Analytics and Business Analytics</p>
-        </div>
-        <div class="edu-item">
-          <h4>Business Analytics</h4>
-          <p>Harvard Business School Online<br>Credential in Business Analytics</p>
-        </div>
-        <div class="edu-item">
-          <h4>FSc Pre-Engineering</h4>
-          <p>Govt. Islamia College Civil Lines<br>January 2019 – January 2021</p>
-        </div>
-      </div>
-      <ul class="cert-list">
-        <li>Business Analytics – Harvard Business School Online</li>
-        <li>IBM Data Science Certification</li>
-        <li>IBM Data Engineering Certification</li>
-        <li>IBM Python Certification</li>
-        <li>IBM SQL Certification</li>
-        <li>IBM Databases Certification</li>
-        <li>IBM Data Analysis Certification</li>
-        <li>IBM Data Visualization Certification</li>
-        <li>Project Management Professional (PMP) Training</li>
-        <li style="list-style:none"><a href="certifications.html" style="color:#00bcd4;text-decoration:none">View all certificates &rarr;</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Volunteer -->
-  <section id="volunteer">
-    <h3>Volunteer Experience</h3>
-    <div class="timeline">
-      <div class="job">
-        <h4>Secretary General</h4>
-        <div class="company">UCPMUN (Model UN Society UCP)</div>
-        <div class="date">September 2023 – September 2024</div>
-        <ul>
-          <li>Provided overall leadership and strategic management of the conference, and led planning across all key event functions.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h4>Director General</h4>
-        <div class="company">UCPMUN (Model UN Society UCP)</div>
-        <div class="date">November 2022 – August 2023</div>
-        <ul>
-          <li>Oversaw the conference and organizing team, including chairs, secretariat, logistics, registration and media.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div>Hamza Basharat / © 2026</div>
+<section class="band wrap pair" id="certifications">
   <div>
-    <a href="https://www.linkedin.com/in/hamza-302yu" target="_blank">LinkedIn</a>
-    <a href="https://github.com/HAMZABASHARAT517" target="_blank">GitHub</a>
+    <h2>Certifications and training</h2>
+    <ul class="plain">
+      <li>IBM Data Analysis Certification</li><li>IBM Data Visualization Certification</li><li>IBM SQL Certification</li><li>IBM Python Certification</li><li>IBM Data Science Certification</li><li>IBM Data Engineering Certification</li><li>IBM Databases Certification</li><li>Project Management Professional (PMP) training course</li>
+    </ul>
   </div>
-</footer>
+  <div>
+    <h2>Education</h2>
+    <ul class="plain">
+      <li><b>BS in Computer Science</b>University of Central Punjab, March 2021 to January 2025. Focus on data analytics and business analytics.</li>
+      <li><b>FSc Pre-Engineering</b>Govt. Islamia College Civil Lines, January 2019 to January 2021.</li>
+    </ul>
+    <h2 style="margin-top:48px">Vendor approval</h2>
+    <p>Aramco approved vendor. Certificate available on request.</p>
+  </div>
+</section>
 
+<section class="band wrap" style="padding-top:0">
+  <h2>Earlier projects</h2>
+  <ul class="plain">
+    <li><b>GDP data pipeline</b>A Python and SQL pipeline that collects, cleans and stores national GDP figures. <a href="https://github.com/HAMZABASHARAT517/Country-GDP-ETL-Pipeline">Code on GitHub</a></li>
+    <li><b>Prep-MUN</b>My final-year project, a mobile app for Model UN preparation built with Flutter and Firebase. <a href="https://github.com/HAMZABASHARAT517/FYP-MODEL-UNITED-NATION-MOBILE-APP">Code on GitHub</a></li>
+  </ul>
+</section>
+
+<section class="band purple">
+  <div class="wrap">
+    <h2>Leading the university Model UN society</h2>
+    <ul class="plain">
+      <li><b>Secretary General, UCPMUN</b>September 2023 to September 2024. Led overall conference strategy and management, including planning across all key event functions.</li>
+      <li><b>Director General, UCPMUN</b>November 2022 to August 2023. Directed the organizing team across chairs, secretariat, logistics, registration and media.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="blue"><div class="wrap"><nav aria-label="Links"><a href="mailto:ch7777467@gmail.com">ch7777467@gmail.com</a><a href="https://www.linkedin.com/in/hamza-302yu">LinkedIn</a><a href="https://github.com/HAMZABASHARAT517">GitHub</a><a href="resume.pdf">Resume</a></nav><span>Spark Weld Trading Company, Jeddah</span></div></footer>
 </body>
 </html>

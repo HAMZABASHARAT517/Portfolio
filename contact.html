@@ -1,94 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Contact — Hamza Basharat</title>
-<link rel="stylesheet" href="style.css">
-<style>
-/* ===== Contact Page Buttons / Links Styling ===== */
-.contact-links {
-  display: flex;
-  flex-direction: column; /* vertical layout */
-  gap: 15px; /* space between rows */
-  margin-top: 20px;
-}
-
-.contact-links div {
-  display: inline-flex; /* emoji + text side by side */
-  align-items: center;
-  gap: 12px; /* space between icon and text */
-  padding: 10px 20px;
-  border: 2px solid rgba(63,185,80,0.5);
-  border-radius: 999px;
-  color: #f4f4f5;
-  background: rgba(63,185,80,0.05);
-  font-weight: 500;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  user-select: all; /* allow text selection */
-}
-
-.contact-links div:hover {
-  background: rgba(63,185,80,0.2);
-  box-shadow: 0 4px 15px rgba(63,185,80,0.3);
-  transform: translateY(-2px);
-}
-
-.contact-links span.details {
-  font-weight: 400;
-  color: #e6edf3;
-  font-size: 0.95rem;
-}
-</style>
+<meta charset="utf-8">
+<title>Contact | Hamza Basharat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Email, phone and LinkedIn for Hamza Basharat in Jeddah, Saudi Arabia.">
+<meta property="og:title" content="Contact | Hamza Basharat">
+<meta property="og:description" content="Email, phone and LinkedIn for Hamza Basharat in Jeddah, Saudi Arabia.">
+<meta property="og:image" content="https://hamzabasharat517.github.io/Portfolio/images/profile.jpg">
+<meta property="og:url" content="https://hamzabasharat517.github.io/Portfolio/contact.html">
+<meta name="theme-color" content="#232c78">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fira-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
-  <div class="logo">Hamza Basharat</div>
-  <nav class="top-nav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="work.html">Work</a>
-  </nav>
-</header>
-
-<main class="container">
-  <h1>Contact</h1>
-  <p>Feel free to reach out — click & copy any of the following professional contacts:</p>
-
-  <div class="contact-links">
-    <!-- Email -->
-    <div>📧 <span class="details">Email: ch7777467@gmail.com</span></div>
-
-    <!-- Phone -->
-    <div>☎️ <span class="details">Phone: 03234633135</span></div>
-
-    <!-- WhatsApp -->
-    <div>💬 <span class="details">WhatsApp: 03234633135</span></div>
-
-    <!-- LinkedIn -->
-    <div>ℹ️ <span class="details">LinkedIn: hamza-302yu</span></div>
-
-    <!-- GitHub -->
-    <div>🐙 <span class="details">GitHub: HAMZABASHARAT517</span></div>
-
-    <!-- Portfolio -->
-    <div>🌐 <span class="details">Portfolio: hamzabasharat.dev</span></div>
-
-    <!-- Kaggle -->
-    <div>📊 <span class="details">Kaggle: hamza</span></div>
-
-    <!-- Blog / Medium -->
-    <div>✍️ <span class="details">Blog: medium.com/@hamza</span></div>
-
-    <!-- Twitter / X -->
-    <div>🐦 <span class="details">Twitter: @hamza</span></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="index.html">Hamza Basharat</a><nav aria-label="Main"><a href="products.html">Products</a><a href="industries.html">Industries</a><a href="tools.html">Tools</a><a href="growth.html">Growth</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="contact.html" aria-current=page>Contact</a></nav></header>
+<main id="main">
+<section class="band">
+  <div class="wrap">
+    <h1>Contact me</h1>
+    <div class="tool">
+      <div>
+        <p class="lead" style="margin-top:0">Call or write in English, Urdu or Arabic. For a quotation, the <a href="quote.html">enquiry builder</a> asks for everything I need.</p>
+        <dl class="contact">
+          <dt>Email</dt><dd><a href="mailto:ch7777467@gmail.com">ch7777467@gmail.com</a></dd>
+          <dt>Phone</dt><dd><a href="tel:+966535097035">+966 53 509 7035</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hamza-302yu">hamza-302yu</a></dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/HAMZABASHARAT517">HAMZABASHARAT517</a></dd>
+          <dt>Location</dt><dd>Jeddah, Saudi Arabia</dd>
+        </dl>
+      </div>
+      <form id="write" class="fields">
+        <label>Your name or company<input id="from" autocomplete="name"></label>
+        <label>Subject<select id="topic"><option>Welding question</option><option>Visit or meeting</option><option>Supplier or partnership</option><option>Job opportunity</option><option>Something else</option></select></label>
+        <label class="full">Message<textarea id="message" rows="9" required></textarea></label>
+        <div class="full actions" style="margin-top:0"><button class="button">Open in my email app</button><button type="button" class="link" id="copy">Copy the message</button></div>
+        <p class="full note" id="status" role="status">This opens a draft in your email app. You press send.</p>
+      </form>
+    </div>
   </div>
+</section>
 </main>
-
-<footer>
-  <div>Hamza Basharat / © 2025</div>
-</footer>
+<footer class="blue"><div class="wrap"><nav aria-label="Links"><a href="mailto:ch7777467@gmail.com">ch7777467@gmail.com</a><a href="https://www.linkedin.com/in/hamza-302yu">LinkedIn</a><a href="https://github.com/HAMZABASHARAT517">GitHub</a><a href="resume.pdf">Resume</a></nav><span>Spark Weld Trading Company, Jeddah</span></div></footer>
+<script src="js/contact.js" type=module></script>
 </body>
 </html>

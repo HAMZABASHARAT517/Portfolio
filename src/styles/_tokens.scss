@@ -1,0 +1,29 @@
+// Colours are the temper colours of heated steel: straw, bronze, purple, blue.
+@use "sass:map";
+
+$colours: (
+  "ink": #1b2250, "blue": #232c78, "sky": #2e68b2, "pale": #a9c8e4, "purple": #6d2f6b,
+  "straw": #edbf5d, "steel": #d6d9dc, "line": #c9ccd6, "soft": #565c80,
+);
+$tablet: 860px;
+$phone: 600px;
+
+@function colour($name) { @return map.get($colours, $name); }
+
+@mixin below($width) {
+  @media (max-width: $width) { @content; }
+}
+
+@each $weight, $file in (400: "Regular", 500 700: "Medium", 800: "ExtraBold") {
+  @font-face {
+    font-family: Fira;
+    src: url("../fonts/fira-#{$file}.woff") format("woff");
+    font-weight: $weight;
+    font-display: swap;
+  }
+}
+
+:root {
+  color-scheme: light;
+  @each $name, $value in $colours { --#{$name}: #{$value}; }
+}

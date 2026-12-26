@@ -1,0 +1,70 @@
+{
+  "mainAssemblyName": "cost",
+  "resources": {
+    "hash": "sha256-Lst3AEb8vr60tLLEPdsm9eLtDawukGdSyz7YqHMlCX4=",
+    "fingerprinting": {
+      "System.Runtime.InteropServices.JavaScript.fb4cyj6tft.wasm": "System.Runtime.InteropServices.JavaScript.wasm",
+      "System.Private.CoreLib.9kspu2fb5k.wasm": "System.Private.CoreLib.wasm",
+      "cost.lfc9igqj0z.wasm": "cost.wasm",
+      "dotnet.js": "dotnet.js",
+      "dotnet.native.1t8lwibe0f.js": "dotnet.native.js",
+      "dotnet.runtime.33y5wagaqd.js": "dotnet.runtime.js",
+      "dotnet.native.ngy2llg0wq.wasm": "dotnet.native.wasm"
+    },
+    "jsModuleNative": {
+      "dotnet.native.1t8lwibe0f.js": "sha256-1feL7t30WjATvx7ccZ3reeAWcqfCss+zjzIz7J+TVuI="
+    },
+    "jsModuleRuntime": {
+      "dotnet.runtime.33y5wagaqd.js": "sha256-MbxvjQiLd0brZSb4DHed2hQtAF5pbvZt/KJigzjZ70w="
+    },
+    "wasmNative": {
+      "dotnet.native.ngy2llg0wq.wasm": "sha256-98MkTi1v3jkQVitwgaAKa17PiWVOcvvHSeqk9GicAag="
+    },
+    "coreAssembly": {
+      "System.Runtime.InteropServices.JavaScript.fb4cyj6tft.wasm": "sha256-2860efzGoNEYUF+bOM+5X2q+nTkJQqoxhK0PwT7N3ms=",
+      "System.Private.CoreLib.9kspu2fb5k.wasm": "sha256-J82jQnkGupXytjgg5358BE7LMgo3kH65wjwonCgn8RU="
+    },
+    "assembly": {
+      "cost.lfc9igqj0z.wasm": "sha256-MZlgFdgKwssnLIRRRo7rFfcu+ytC8Q20OjNEn1l2JlA="
+    }
+  },
+  "cacheBootResources": true,
+  "debugLevel": 0,
+  "globalizationMode": "invariant",
+  "runtimeConfig": {
+    "runtimeOptions": {
+      "configProperties": {
+        "Microsoft.Extensions.DependencyInjection.VerifyOpenGenericServiceTrimmability": true,
+        "System.ComponentModel.DefaultValueAttribute.IsSupported": false,
+        "System.ComponentModel.Design.IDesignerHost.IsSupported": false,
+        "System.ComponentModel.TypeConverter.EnableUnsafeBinaryFormatterInDesigntimeLicenseContextSerialization": false,
+        "System.ComponentModel.TypeDescriptor.IsComObjectDescriptorSupported": false,
+        "System.Diagnostics.Debugger.IsSupported": false,
+        "System.Diagnostics.Metrics.Meter.IsSupported": false,
+        "System.Diagnostics.Tracing.EventSource.IsSupported": false,
+        "System.Globalization.Invariant": true,
+        "System.TimeZoneInfo.Invariant": false,
+        "System.Globalization.PredefinedCulturesOnly": true,
+        "System.Linq.Enumerable.IsSizeOptimized": true,
+        "System.Net.Http.EnableActivityPropagation": false,
+        "System.Net.Http.WasmEnableStreamingResponse": true,
+        "System.Net.SocketsHttpHandler.Http3Support": false,
+        "System.Reflection.Metadata.MetadataUpdater.IsSupported": false,
+        "System.Resources.ResourceManager.AllowCustomResourceTypes": false,
+        "System.Resources.UseSystemResourceKeys": true,
+        "System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported": true,
+        "System.Runtime.InteropServices.BuiltInComInterop.IsSupported": false,
+        "System.Runtime.InteropServices.EnableConsumingManagedCodeFromNativeHosting": false,
+        "System.Runtime.InteropServices.EnableCppCLIHostActivation": false,
+        "System.Runtime.InteropServices.Marshalling.EnableGeneratedComInterfaceComImportInterop": false,
+        "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false,
+        "System.StartupHookProvider.IsSupported": false,
+        "System.Text.Encoding.EnableUnsafeUTF7Encoding": false,
+        "System.Text.Json.JsonSerializer.IsReflectionEnabledByDefault": false,
+        "System.Threading.Thread.EnableAutoreleasePool": false,
+        "System.Diagnostics.StackTrace.IsLineNumberSupported": false,
+        "System.Runtime.CompilerServices.RuntimeFeature.IsMultithreadingSupported": false
+      }
+    }
+  }
+}
