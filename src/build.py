@@ -10,7 +10,8 @@ from pathlib import Path
 
 SRC = Path(__file__).parent / "pages"
 OUT = Path(__file__).parent.parent
-NAV = [("work.html", "Work"), ("about.html", "About"), ("contact.html", "Contact"), ("resume.pdf", "Resume")]
+NAV = [("products.html", "Products"), ("industries.html", "Industries"), ("tools.html", "Tools"), ("growth.html", "Growth"),
+       ("guide.html", "Guide"), ("about.html", "About"), ("contact.html", "Contact")]
 URL = "https://hamzabasharat517.github.io/Portfolio/"
 
 PAGE = """<!DOCTYPE html>
@@ -35,12 +36,12 @@ PAGE = """<!DOCTYPE html>
 <main id="main">
 {body}
 </main>
-<footer class="blue"><div class="wrap"><nav aria-label="Links"><a href="mailto:ch7777467@gmail.com">ch7777467@gmail.com</a><a href="https://www.linkedin.com/in/hamza-302yu">LinkedIn</a><a href="https://github.com/HAMZABASHARAT517">GitHub</a><a href="built.html">How this site works</a></nav><span>Jeddah, Saudi Arabia</span></div></footer>
+<footer class="blue"><div class="wrap"><nav aria-label="Links"><a href="mailto:ch7777467@gmail.com">ch7777467@gmail.com</a><a href="https://www.linkedin.com/in/hamza-302yu">LinkedIn</a><a href="https://github.com/HAMZABASHARAT517">GitHub</a><a href="resume.pdf">Resume</a></nav><span>Spark Weld Trading Company, Jeddah</span></div></footer>
 {scripts}</body>
 </html>
 """
 
-PERSON = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hamza Basharat","jobTitle":"Business Development Specialist","worksFor":{"@type":"Organization","name":"Spark Weld Trading Company"},"address":{"@type":"PostalAddress","addressLocality":"Jeddah","addressCountry":"SA"},"url":"https://hamzabasharat517.github.io/Portfolio/","sameAs":["https://www.linkedin.com/in/hamza-302yu","https://github.com/HAMZABASHARAT517"],"knowsLanguage":["en","ur","ar"]}</script>
+PERSON = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hamza Basharat","jobTitle":"Business Development Specialist","worksFor":{"@type":"Organization","name":"Spark Weld Trading Company"},"address":{"@type":"PostalAddress","addressLocality":"Jeddah","addressCountry":"SA"},"url":"https://hamzabasharat517.github.io/Portfolio/","sameAs":["https://www.linkedin.com/in/hamza-302yu","https://github.com/HAMZABASHARAT517"],"knowsAbout":["Welding consumables","Welding equipment","Plasma cutting","Key account management","Sales analytics"],"knowsLanguage":["en","ur","ar"]}</script>
 """
 
 
@@ -76,6 +77,12 @@ def build(path):
     print("wrote", file)
 
 
+# Old addresses that people may have saved.
+MOVED = {"work.html": "tools.html"}
+
 if __name__ == "__main__":
     for source in sorted(SRC.iterdir()):
         build(source)
+    for old, new in MOVED.items():
+        (OUT / old).write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>Moved</title>'
+                               f'<meta http-equiv="refresh" content="0;url={new}"><a href="{new}">This page has moved</a>\n')

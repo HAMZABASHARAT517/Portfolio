@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => ({
     outDir: "dist",
     emptyOutDir: false,
     rollupOptions: {
-      input: mode === "quote" ? "vue/main.js" : "svelte/main.js",
+      input: mode === "quote" ? "./vue/main.js" : "./svelte/main.js",
       output: { entryFileNames: `${mode === "quote" ? "quote" : "heat"}.js`, inlineDynamicImports: true },
     },
   },

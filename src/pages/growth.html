@@ -1,0 +1,56 @@
+<!--
+title: Welding business development | Hamza Basharat
+description: How Hamza Basharat grows welding sales in Saudi Arabia, with key account management, sales analytics and a sales target forecast.
+scripts: growth
+-->
+<section class="blue">
+  <div class="wrap" style="padding-block:clamp(56px,8vw,96px)">
+    <h1>I grow welding sales by knowing which customer to call next</h1>
+    <p class="lead">Most welding sales teams have the product knowledge or the data skills. I bring both: I can discuss a root pass with an engineer in the morning and build the dashboard that shows where the quotes are stuck in the afternoon.</p>
+    <div class="actions"><a class="button" href="contact.html">Talk to me</a><a href="resume.pdf">Read my resume (PDF)</a></div>
+  </div>
+</section>
+
+<section class="band wrap">
+  <h2>What I measure, and what I do about it</h2>
+  <dl class="measures">
+    <div><dt>Quotes won</dt><dd>Orders received divided by quotations sent, by customer and product.</dd><dd>A low rate on one product points to price, delivery or the wrong recommendation, so I ask the customer which.</dd></div>
+    <div><dt>Gap to target</dt><dd>Sales so far against where the year should be.</dd><dd>I work out how many more quotations close the gap, then plan visits to match.</dd></div>
+    <div><dt>Accounts going quiet</dt><dd>Days since each regular customer last ordered consumables.</dd><dd>Filler is used up every week. A silent account is probably buying elsewhere, so it gets the next call.</dd></div>
+    <div><dt>Products not yet bought</dt><dd>What an account buys, compared with similar accounts.</dd><dd>A shop buying stick electrodes but no wire may be ready for a flux-cored trial.</dd></div>
+    <div><dt>Orders at risk</dt><dd>Open orders checked against stock and delivery dates.</dd><dd>I chase the supplier or tell the customer before the date is missed.</dd></div>
+  </dl>
+</section>
+
+<section class="band straw" id="plan">
+  <div class="wrap">
+    <h2>Is that sales target realistic?</h2>
+    <p>This plays one year of quotations 5,000 times. Each quote is won or lost by chance, and order values vary around the average.</p>
+    <form class="tool" id="forecast">
+      <div>
+        <div class="fields">
+          <label>Yearly target, SAR million<input id="target" type="number" inputmode="decimal" min="0.1" max="500" step="any" value="10"></label>
+          <label>Quotations per month<input id="quotes" type="number" inputmode="numeric" min="1" max="300" value="60"></label>
+          <label>Quotes won, %<input id="win" type="number" inputmode="decimal" min="1" max="100" value="25"></label>
+          <label>Average order, SAR thousand<input id="avg" type="number" inputmode="decimal" min="0.1" max="10000" step="any" value="55"></label>
+        </div>
+        <p><small>The starting numbers are examples, not figures from any company.</small></p>
+      </div>
+      <div aria-live="polite">
+        <p class="figure" id="chance">&nbsp;</p><p id="chancewhat" style="margin-top:4px">Loading the forecast</p>
+        <svg id="histogram" role="img" aria-label="Spread of yearly sales across the simulated years, with the target marked" style="width:100%;height:250px;margin-top:18px"></svg>
+        <p class="key"><span style="--c:#fff">Below target</span><span style="--c:#232c78">Target reached</span></p>
+        <dl class="facts"><div><dt>Weak year (1 in 10)</dt><dd id="low"></dd></div><div><dt>Typical year</dt><dd id="mid"></dd></div><div><dt>Strong year (1 in 10)</dt><dd id="high"></dd></div></dl>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band wrap">
+  <h2>The tools behind it</h2>
+  <div class="sectors">
+    <div><h3>Sales and accounts</h3><p>Zoho CRM, Zoho Books, Salesforce, SAP and Odoo for pipeline, quotations, purchase orders and stock.</p></div>
+    <div><h3>Analysis</h3><p>SQL and Python to clean and question the data, Power BI and Excel to show it. I am building sales dashboards from our Zoho data now.</p></div>
+  </div>
+  <p style="margin-top:32px"><a href="about.html">My full experience</a></p>
+</section>
