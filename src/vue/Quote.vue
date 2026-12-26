@@ -3,6 +3,7 @@ import { computed, reactive, ref, watch } from "vue";
 
 const TO = "ch7777467@gmail.com", KEY = "enquiry-draft";
 const TYPES = ["Stick electrode", "TIG rod", "Solid wire", "Flux-cored wire", "Welding machine", "Plasma cutting", "Spare part or other"];
+const SERVICES = ["", "Normal", "Low temperature", "High temperature", "Sour service"];
 const UNITS = ["kg", "pcs", "boxes", "sets"];
 const HINTS = {
   "Stick electrode": "E7018, 3.2 mm", "TIG rod": "ER316L, 2.4 mm", "Solid wire": "ER70S-6, 1.2 mm",
@@ -11,7 +12,7 @@ const HINTS = {
 };
 let id = 0;
 const line = (over = {}) => ({ id: ++id, type: "Stick electrode", spec: "", qty: 100, unit: "kg", mtc: false, ...over });
-const form = reactive({ company: "", person: "", city: "Jeddah", needed: "", notes: "", lines: [line()] });
+const form = reactive({ company: "", person: "", city: "Jeddah", needed: "", wps: "", steel: "", service: "", impact: "", notes: "", lines: [line()] });
 const status = ref("");
 
 try {
@@ -20,12 +21,18 @@ try {
 } catch { /* a private window has no storage */ }
 watch(form, v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* same */ } }, { deep: true });
 
+const job = computed(() => {
+  const rows = [["WPS", form.wps], ["Steel and thickness", form.steel], ["Service", form.service], ["Impact test", form.impact]]
+    .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+  return rows.length ? ["", ...rows] : [];
+});
 const text = computed(() => [
   `Enquiry from ${form.company || "(company)"}${form.person ? `, ${form.person}` : ""}`,
   `Deliver to: ${form.city || "(city)"}${form.needed ? `, needed by ${form.needed}` : ""}`,
   "",
   ...form.lines.map((l, i) =>
-    `${i + 1}. ${l.type}: ${l.spec || "(specification)"}, ${l.qty || "?"} ${l.unit}${l.mtc ? ", with 3.1 material test certificate" : ""}`),
+    `${i + 1}. ${l.type}: ${l.spec || "(specification)"}, ${l.qty || "?"} ${l.unit}${l.mtc ? ", with EN 10204 3.1 certificate, chemistry and mechanical" : ""}`),
+  ...job.value,
   ...(form.notes ? ["", form.notes] : []),
 ].join("\n"));
 
@@ -45,7 +52,7 @@ async function copy() {
   catch { status.value = "Copying is blocked here. Select the text of the enquiry instead."; }
 }
 function clear() {
-  Object.assign(form, { company: "", person: "", city: "Jeddah", needed: "", notes: "", lines: [line()] });
+  Object.assign(form, { company: "", person: "", city: "Jeddah", needed: "", wps: "", steel: "", service: "", impact: "", notes: "", lines: [line()] });
   status.value = "Cleared.";
 }
 </script>
@@ -67,12 +74,21 @@ function clear() {
           <label class="full">Specification and size<input :id="`q-spec-${l.id}`" v-model="l.spec" :placeholder="HINTS[l.type]"></label>
           <label>Quantity<input :id="`q-qty-${l.id}`" v-model.number="l.qty" type="number" min="1" inputmode="numeric"></label>
           <label>Unit<select :id="`q-unit-${l.id}`" v-model="l.unit"><option v-for="u in UNITS" :key="u">{{ u }}</option></select></label>
-          <label class="full check"><input :id="`q-mtc-${l.id}`" v-model="l.mtc" type="checkbox"> I need a 3.1 material test certificate</label>
+          <label class="full check"><input :id="`q-mtc-${l.id}`" v-model="l.mtc" type="checkbox"> I need a 3.1 certificate, chemistry and mechanical</label>
         </div>
         <button v-if="form.lines.length > 1" type="button" class="link" @click="form.lines.splice(i, 1)">Remove item {{ i + 1 }}</button>
       </fieldset>
       <button type="button" class="button quiet" @click="form.lines.push(line())">Add another item</button>
-      <label style="margin-top:24px">Anything else<textarea id="q-notes" v-model="form.notes" rows="3" placeholder="Base material, thickness, position, project standard"></textarea></label>
+      <fieldset class="item">
+        <legend>About the job, if you know it</legend>
+        <div class="fields">
+          <label>WPS number<input id="q-wps" v-model="form.wps"></label>
+          <label>Steel and thickness<input id="q-steel" v-model="form.steel" placeholder="A333 Gr 6, 12.7 mm"></label>
+          <label>Service<select id="q-service" v-model="form.service"><option v-for="s in SERVICES" :key="s" :value="s">{{ s || "Not sure" }}</option></select></label>
+          <label>Impact test<input id="q-impact" v-model="form.impact" placeholder="27 J at −46 °C"></label>
+        </div>
+      </fieldset>
+      <label style="margin-top:24px">Anything else<textarea id="q-notes" v-model="form.notes" rows="3" placeholder="Welding position, heat treatment, approved brands, project standard"></textarea></label>
     </form>
     <aside class="sheet">
       <h2>Your enquiry</h2>

@@ -5,7 +5,7 @@ import { run, type Result, type Table, type Value } from "./sql";
 const QUESTIONS: { ask: string; sql: string }[] = [
   {
     ask: "What welds 316L stainless?",
-    sql: `SELECT Code, Process, Min_ksi, Notes
+    sql: `SELECT Code, Process, F_No, Min_ksi, Notes
 FROM Fillers
 WHERE Base_metal LIKE '%316L%'`,
   },
@@ -19,10 +19,16 @@ WHERE Base_metal LIKE '%to carbon steel%'
   },
   {
     ask: "Which fillers suit chrome-moly pipe?",
-    sql: `SELECT Code, Process, Base_metal, Min_ksi
+    sql: `SELECT Code, Process, F_No, Base_metal, Min_ksi
 FROM Fillers
 WHERE Base_metal LIKE 'Chrome-moly%'
 ORDER BY Base_metal, Process`,
+  },
+  {
+    ask: "What suits A333 Gr 6 pipe at −46 °C?",
+    sql: `SELECT Code, Process, F_No, Min_ksi, Notes
+FROM Fillers
+WHERE Base_metal LIKE 'Low-temperature%'`,
   },
   {
     ask: "Which stick electrodes are strongest?",
@@ -36,7 +42,7 @@ LIMIT 10`,
 
 const searchSql = (text: string) => {
   const like = `LIKE '%${text.trim().replace(/'/g, "''")}%'`;
-  return `SELECT Code, Process, Base_metal, Notes
+  return `SELECT Code, Process, Base_metal, F_No, Notes
 FROM Fillers
 WHERE Code ${like}
    OR Base_metal ${like}
@@ -55,7 +61,7 @@ function Results({ result }: { result: Result }) {
     if (result.rows.length < 2) return null;
     for (let c = result.columns.length - 1; c > 0; c--) {
       const vs = result.rows.map(r => r[c]);
-      if (vs.every(v => typeof v === "number" && v >= 0)) {
+      if (!result.columns[c].startsWith("F_") && vs.every(v => typeof v === "number" && v >= 0)) {
         return { c, max: Math.max(...(vs as number[])) || 1 };
       }
     }
@@ -134,7 +140,7 @@ function Explorer({ table }: { table: Table }) {
 const host = document.getElementById("explorer");
 if (host) {
   fetch("data/fillers.json").then(r => r.json()).then((data: Value[][]) => {
-    const columns = ["Code", "Spec", "Process", "Base_metal", "Min_ksi", "Notes"];
+    const columns = ["Code", "Spec", "Process", "Base_metal", "F_No", "Min_ksi", "Notes"];
     const table: Table = {
       name: "Fillers",
       columns,

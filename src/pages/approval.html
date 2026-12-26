@@ -1,0 +1,114 @@
+<!--
+title: From RFQ to approved welding material | Hamza Basharat
+description: How a welding filler gets approved, with a tool to check an RFQ against the steel, a material certificate checker, and plain explanations of WPS, PQR and ASME numbers.
+scripts: approval
+-->
+<section class="band blue">
+  <div class="wrap">
+    <h1>From RFQ to approved material</h1>
+    <p class="lead">On a code job, the right filler is the one your welding procedure names. This is how I take an inquiry to a box your QC will accept.</p>
+    <ol class="steps">
+      <li><b>Sort</b>Split consumables from equipment.</li>
+      <li><b>Ask</b>Get the WPS number and its filler page.</li>
+      <li><b>Look up</b>Confirm the class in the ASME books.</li>
+      <li><b>Compare</b>RFQ against WPS, WPS against PQR.</li>
+      <li><b>Match</b>Choose the ESAB product.</li>
+      <li><b>Submit</b>Send the technical package.</li>
+      <li class="you"><b>Review</b>Your engineer approves or comments.</li>
+      <li><b>Prove and pick</b>Batch certificate, then the right box.</li>
+    </ol>
+    <p>The contractor owns the WPS and PQR. A supplier reads them and proves that the filler fits. Vendor approval lets me quote, but each material is still checked against the job.</p>
+  </div>
+</section>
+
+<section class="band wrap" id="check">
+  <h2>Does the RFQ ask for the right filler?</h2>
+  <p>Wrong classes slip into inquiries more often than you would think. Pick the steel and what the RFQ says.</p>
+  <form class="tool" id="rfq">
+    <div class="fields">
+      <label class="full">Steel being welded<select id="r-steel"></select></label>
+      <label class="full">Filler in the RFQ<select id="r-filler"></select></label>
+    </div>
+    <div aria-live="polite">
+      <p class="verdict" id="r-verdict"></p>
+      <p id="r-why"></p>
+      <div class="scroll"><table class="lined" id="r-table"></table></div>
+      <div id="r-ask"><p class="message" id="r-message"></p><button type="button" class="link" id="r-copy" style="margin-left:-10px">Copy this message</button></div>
+      <p class="note">A starting point only. The approved WPS always decides, and the welding engineer confirms any correction.</p>
+    </div>
+  </form>
+</section>
+
+<section class="band straw">
+  <div class="wrap">
+    <h2>Three documents, three questions</h2>
+    <dl class="skills">
+      <div><dt>WPS: how do we weld it?</dt><dd>The approved recipe, written before production. It gives ranges for the process, base metal, filler class, thickness and impact test.</dd></div>
+      <div><dt>PQR: does the recipe work?</dt><dd>One test weld with its real amps, volts and speed, then cut and tested in a lab. Its results are not changed later.</dd></div>
+      <div><dt>WPQ: can this person do it?</dt><dd>One test for each welder. A new F-number can mean new welder tests, which is a real cost for you.</dd></div>
+    </dl>
+    <h3 style="margin-top:48px">The four numbers that must agree</h3>
+    <dl class="skills four">
+      <div><dt>P-Number</dt><dd>Groups base metals. P-No. 1 is carbon steel. Look in Section IX, QW/QB-422.</dd></div>
+      <div><dt>F-Number</dt><dd>Groups fillers by how they are used. E7018 is F-No. 4. Look in QW-432.</dd></div>
+      <div><dt>A-Number</dt><dd>Groups weld metal chemistry. A-No. 1 is mild steel. Look in QW-442.</dd></div>
+      <div><dt>SFA number</dt><dd>The filler specification, in Section II Part C. SFA-5.1 matches AWS A5.1.</dd></div>
+    </dl>
+    <p>The same F-number does not mean the same product. E7018 and E8018-B2 are both F-No. 4, but only one belongs on P11 pipe.</p>
+  </div>
+</section>
+
+<section class="band wrap">
+  <h2>Will this change need a new PQR?</h2>
+  <p>Offering the exact class can save weeks of retesting. These are the usual answers under ASME Section IX.</p>
+  <div class="scroll"><table class="lined" style="margin-top:22px">
+    <thead><tr><th>Change</th><th>Usual answer</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>3.2 mm to 4.0 mm electrode</td><td>No, revise the WPS</td><td>Diameter is a nonessential variable</td></tr>
+      <tr><td>Other brand, same class</td><td>Normally no</td><td>Client or project rules can be stricter</td></tr>
+      <tr><td>E7018-1 to E7018, impact tested</td><td><b>Usually yes</b></td><td>The class matters when impact tests apply</td></tr>
+      <tr><td>E7018 to ER70S-6</td><td><b>Yes</b></td><td>Process and F-number both change</td></tr>
+      <tr><td>E7018 to E8018-B2</td><td><b>Yes</b></td><td>Weld chemistry (A-number) changes</td></tr>
+      <tr><td>Wall thicker than the range</td><td><b>Yes</b></td><td>Outside the qualified thickness</td></tr>
+    </tbody></table></div>
+  <p class="note">General ASME practice. Confirm with the code edition your project names.</p>
+</section>
+
+<section class="band blue" id="mtc">
+  <div class="wrap">
+    <h2>Check a 3.1 certificate line by line</h2>
+    <p>Type the batch values from an E7018-1 certificate. The limits are from AWS A5.1. The values shown are an example.</p>
+    <form id="cert">
+      <div class="mtc" id="m-rows"></div>
+      <p class="lead" id="m-say" aria-live="polite"></p>
+    </form>
+    <p><small>Also check the product name, class, size, batch number, the words “EN 10204 3.1” and the signature. If the WPS says −46 °C and the certificate says −45 °C, ask the engineer to accept it or order the test at −46 °C.</small></p>
+  </div>
+</section>
+
+<section class="band wrap pair">
+  <div>
+    <h2>What goes in the technical package</h2>
+    <ul class="plain">
+      <li><b>Compliance sheet</b>Every requirement, the offered value, and comply or deviation.</li>
+      <li><b>ESAB datasheet</b>AWS or SFA class, sizes, approvals and typical values.</li>
+      <li><b>Sample 3.1 certificate</b>In the same format and test scope as the delivery.</li>
+      <li><b>Plant and approval proof</b>Factory name, ISO 9001, and the 9COM link if the project asks.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Keep low-hydrogen electrodes dry</h2>
+    <ul class="plain">
+      <li><b>Damaged or open pack</b>Do not use it as new. The coating absorbs moisture.</li>
+      <li><b>Drying, if not vacuum packed</b>Usually 260 to 430 °C for 2 hours.</li>
+      <li><b>Holding oven</b>Usually 120 °C.</li>
+      <li><b>Time out of the oven</b>Usually 4 hours at most, unless the procedure extends it.</li>
+    </ul>
+    <p class="note">Common values. Follow your project specification and the manufacturer’s instructions.</p>
+  </div>
+</section>
+
+<section class="band purple">
+  <div class="wrap"><h2>Send the WPS filler page with your inquiry</h2><p>It answers most questions before I have to ask them.</p>
+  <div class="actions"><a class="button" href="quote.html">Build an enquiry</a><a href="guide.html">What to include</a></div></div>
+</section>
