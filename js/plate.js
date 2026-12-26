@@ -62,7 +62,7 @@ function setup() {
   const css = box.clientWidth;
   const narrow = css < 700;
   W = Math.min(1200, Math.max(360, Math.round(css)));
-  H = Math.round(narrow ? W * .74 : W * .29);
+  H = Math.round(W * (narrow ? .74 : css > 1500 ? .21 : .29));
   canvas.width = W; canvas.height = H;
   bead = narrow ? W / 84 : W / 190;
   ctx = canvas.getContext("2d");

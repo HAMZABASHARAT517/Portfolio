@@ -12,7 +12,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
-.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.wrap { width: min(2200px, 100% - clamp(40px, 8vw, 180px)); margin-inline: auto; }
 .band { padding: clamp(56px, 8vw, 96px) 0; }
 .blue { background: var(--blue); color: #fff; }
 .straw { background: var(--straw); }

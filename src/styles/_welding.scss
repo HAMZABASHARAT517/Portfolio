@@ -161,3 +161,16 @@ summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 500; 
 
 .ranges button { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; }
 .ranges button br { display: none; }
+
+/* Large screens: use the full width, and grow the text with it */
+html { font-size: clamp(16px, 8.6px + 0.542vw, 24px); }
+@media (min-width: 601px) { body { font-size: 1.0625rem; } input, select, textarea { font-size: 1rem; } }
+#joint { max-width: 720px; }
+.prose { max-width: 58rem; }
+@media (min-width: 1400px) {
+  .hero, .intro { grid-template-columns: minmax(0, 1fr) clamp(360px, 27vw, 660px); }
+  .hero img, .intro img { max-height: 760px; }
+  .cycle text { font-size: 14.5px; }
+  .job { grid-template-columns: 17rem minmax(0, 1fr); }
+}
+@media (min-width: 1700px) { .types { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
