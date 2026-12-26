@@ -10,7 +10,7 @@ from pathlib import Path
 
 SRC = Path(__file__).parent / "pages"
 OUT = Path(__file__).parent.parent
-NAV = [("products.html", "Products"), ("industries.html", "Industries"), ("tools.html", "Tools"), ("growth.html", "Growth"),
+NAV = [("products.html", "Products"), ("approval.html", "Approval"), ("industries.html", "Industries"), ("tools.html", "Tools"), ("growth.html", "Growth"),
        ("guide.html", "Guide"), ("about.html", "About"), ("contact.html", "Contact")]
 URL = "https://hamzabasharat517.github.io/Portfolio/"
 
